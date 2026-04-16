@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Card — Stage 1a</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="page-wrapper">
+
+    <article data-testid="test-todo-card" role="region" aria-label="Todo task card" id="todo-card">
+
+      <!-- ── PRIORITY INDICATOR (left border accent) ── -->
+      <div
+        data-testid="test-todo-priority-indicator"
+        id="priority-indicator"
+        class="priority-indicator pi-high"
+        aria-hidden="true"
+      ></div>
+
+      <!-- ── TOP ACCENT BAR ── -->
+      <div class="top-bar" aria-hidden="true"></div>
+
+      <!-- ══════════════════════════════════════════
+           CARD VIEW (normal mode)
+      ══════════════════════════════════════════ -->
+      <div class="card-inner" id="card-view">
+
+        <!-- ROW 1: Checkbox + Title + Priority badge -->
+        <div class="row-top">
+          <div class="check-wrap">
+            <input
+              type="checkbox"
+              id="toggle-done"
+              data-testid="test-todo-complete-toggle"
+              aria-label="Mark task as complete"
+            />
+            <label for="toggle-done">Done</label>
+          </div>
+
+          <div class="title-block">
+            <p class="card-category" id="card-category-display">Design Sprint</p>
+            <h2
+              data-testid="test-todo-title"
+              id="task-title-display"
+            >Redesign the Onboarding Flow UI</h2>
+          </div>
+
+          <span
+            data-testid="test-todo-priority"
+            id="priority-badge"
+            class="badge p-high"
+            aria-label="Priority: High"
+          >
+            <span class="priority-dot" aria-hidden="true"></span>
+            <span id="priority-text-display">High</span>
+          </span>
+        </div>
+
+        <!-- OVERDUE INDICATOR -->
+        <div
+          data-testid="test-todo-overdue-indicator"
+          id="overdue-indicator"
+          class="overdue-indicator"
+          role="alert"
+          aria-live="assertive"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="overdue-text">Overdue</span>
+        </div>
+
+        <!-- DATE + TIME REMAINING -->
+        <div class="date-row">
+          <div class="info-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <time
+              data-testid="test-todo-due-date"
+              id="due-date-display"
+              datetime="2026-04-17T23:59:00"
+            >Due Apr 17, 2026</time>
+          </div>
+
+          <div
+            class="info-pill tr-warn"
+            id="tr-pill"
+            data-testid="test-todo-time-remaining"
+            aria-live="polite"
+            aria-label="Time remaining"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="tr-text">Calculating…</span>
+          </div>
+        </div>
+
+        <!-- STATUS ROW -->
+        <div class="status-row">
+          <span class="status-label">Status</span>
+
+          <!-- Status display badge (Stage 0) -->
+          <span
+            data-testid="test-todo-status"
+            id="status-badge"
+            class="badge s-progress"
+            aria-label="Status: In Progress"
+          >
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="status-text-display">In Progress</span>
+          </span>
+
+          <!-- Status control (Stage 1a) -->
+          <label for="status-control" class="sr-only">Change task status</label>
+          <select
+            data-testid="test-todo-status-control"
+            id="status-control"
+            class="status-select"
+            aria-label="Change task status"
+          >
+            <option value="Pending">Pending</option>
+            <option value="In Progress" selected>In Progress</option>
+            <option value="Done">Done</option>
+          </select>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- DESCRIPTION + EXPAND/COLLAPSE -->
+        <div class="description-section">
+          <p
+            data-testid="test-todo-description"
+            id="task-desc-display"
+            class="task-description"
+          >Update all onboarding screens to match the new design system. Ensure mobile responsiveness, accessible colour contrast, and smooth transitions between each step. This involves reviewing every single screen in the flow, updating typography, spacing, button styles, form inputs, and navigation patterns to align with the latest brand guidelines and accessibility standards.</p>
+
+          <!-- Collapsible section -->
+          <div
+            data-testid="test-todo-collapsible-section"
+            id="collapsible-section"
+            class="collapsible-section"
+            aria-hidden="true"
+          >
+            <!-- extra content shown when expanded - the description is split by JS -->
+          </div>
+
+          <!-- Expand / collapse toggle -->
+          <button
+            data-testid="test-todo-expand-toggle"
+            id="expand-toggle"
+            class="expand-toggle"
+            aria-expanded="false"
+            aria-controls="collapsible-section"
+            aria-label="Show more description"
+          >
+            <span id="expand-toggle-text">Show more</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="progress-wrap" aria-label="Task progress">
+          <div class="progress-header">
+            <span class="progress-label">Subtasks</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- SUBTASKS -->
+        <div class="subtasks-section">
+          <div class="subtasks-header">
+            <span class="section-title">Subtasks</span>
+            <button class="add-subtask-btn" id="add-subtask-btn" aria-label="Add subtask">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add
+            </button>
+          </div>
+          <ul class="subtask-list" id="subtask-list" role="list" aria-label="Subtasks">
+            <li class="subtask-item">
+              <input type="checkbox" id="sub-1" class="sub-check" aria-label="Subtask: Audit current screens" />
+              <label for="sub-1">Audit current screens</label>
+              <button class="subtask-del" aria-label="Remove subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </li>
+            <li class="subtask-item">
+              <input type="checkbox" id="sub-2" class="sub-check" aria-label="Subtask: Create wireframes" />
+              <label for="sub-2">Create wireframes</label>
+              <button class="subtask-del" aria-label="Remove subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </li>
+            <li class="subtask-item">
+              <input type="checkbox" id="sub-3" class="sub-check" aria-label="Subtask: Build hi-fi prototype" />
+              <label for="sub-3">Build hi-fi prototype</label>
+              <button class="subtask-del" aria-label="Remove subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </li>
+            <li class="subtask-item">
+              <input type="checkbox" id="sub-4" class="sub-check" aria-label="Subtask: Accessibility review" />
+              <label for="sub-4">Accessibility review</label>
+              <button class="subtask-del" aria-label="Remove subtask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </li>
+          </ul>
+          <div class="new-subtask-wrap" id="new-subtask-wrap" aria-hidden="true">
+            <input type="text" id="new-subtask-input" class="new-subtask-input" placeholder="New subtask…" aria-label="New subtask text" maxlength="80" />
+            <button class="confirm-btn" id="confirm-subtask">Add</button>
+            <button class="cancel-btn"  id="cancel-subtask">✕</button>
+          </div>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- TAGS -->
+        <ul data-testid="test-todo-tags" role="list" aria-label="Task tags" class="tags-list">
+          <li data-testid="test-todo-tag-work"   aria-label="Tag: work"   class="tag-pill"># work</li>
+          <li data-testid="test-todo-tag-urgent" aria-label="Tag: urgent" class="tag-pill"># urgent</li>
+          <li aria-label="Tag: design" class="tag-pill"># design</li>
+        </ul>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ACTION ROW -->
+        <div class="action-row">
+          <div class="assignee">
+            <div class="avatar" aria-hidden="true">AJ</div>
+            <span class="avatar-name">Assigned to you</span>
+          </div>
+          <div class="btn-group">
+            <button data-testid="test-todo-edit-button" class="btn btn-edit" aria-label="Edit task" id="edit-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit
+            </button>
+            <button data-testid="test-todo-delete-button" class="btn btn-delete" aria-label="Delete task" id="delete-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+              Delete
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /card-inner card-view -->
+
+      <!-- ══════════════════════════════════════════
+           EDIT FORM (edit mode)
+      ══════════════════════════════════════════ -->
+      <div
+        class="edit-form-wrapper"
+        id="edit-form-wrapper"
+        aria-hidden="true"
+        role="region"
+        aria-label="Edit task form"
+      >
+        <form
+          data-testid="test-todo-edit-form"
+          id="edit-form"
+          class="edit-form"
+          novalidate
+          aria-label="Edit task"
+          onsubmit="return false;"
+        >
+          <h3 class="edit-form-title">Edit Task</h3>
+
+          <!-- Title input -->
+          <div class="form-group">
+            <label for="edit-title-input" class="form-label">Title</label>
+            <input
+              data-testid="test-todo-edit-title-input"
+              type="text"
+              id="edit-title-input"
+              class="form-input"
+              placeholder="Task title…"
+              aria-required="true"
+              maxlength="120"
+            />
+          </div>
+
+          <!-- Description textarea -->
+          <div class="form-group">
+            <label for="edit-desc-input" class="form-label">Description</label>
+            <textarea
+              data-testid="test-todo-edit-description-input"
+              id="edit-desc-input"
+              class="form-textarea"
+              placeholder="Task description…"
+              rows="4"
+              aria-required="false"
+              maxlength="500"
+            ></textarea>
+          </div>
+
+          <!-- Priority select -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="edit-priority-select" class="form-label">Priority</label>
+              <select
+                data-testid="test-todo-edit-priority-select"
+                id="edit-priority-select"
+                class="form-select"
+                aria-label="Select priority"
+              >
+                <option value="High">🔴 High</option>
+                <option value="Medium">🟡 Medium</option>
+                <option value="Low">🟢 Low</option>
+              </select>
+            </div>
+
+            <!-- Due date input -->
+            <div class="form-group">
+              <label for="edit-due-date-input" class="form-label">Due Date</label>
+              <input
+                data-testid="test-todo-edit-due-date-input"
+                type="date"
+                id="edit-due-date-input"
+                class="form-input"
+                aria-label="Due date"
+              />
+            </div>
+          </div>
+
+          <!-- Form actions -->
+          <div class="form-actions">
+            <button
+              data-testid="test-todo-cancel-button"
+              type="button"
+              class="btn btn-edit"
+              id="cancel-edit-btn"
+              aria-label="Cancel editing"
+            >Cancel</button>
+            <button
+              data-testid="test-todo-save-button"
+              type="submit"
+              class="btn btn-save"
+              id="save-edit-btn"
+              aria-label="Save changes"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Changes
+            </button>
+          </div>
+
+        </form>
+      </div><!-- /edit-form-wrapper -->
+
+      <!-- DELETE CONFIRMATION OVERLAY -->
+      <div class="delete-confirm" id="delete-confirm" role="alertdialog" aria-modal="true" aria-label="Confirm deletion" aria-hidden="true">
+        <div class="delete-confirm-box">
+          <p class="delete-confirm-msg">Delete this task?<br/><span>This cannot be undone.</span></p>
+          <div class="delete-confirm-btns">
+            <button class="btn btn-edit"   id="cancel-delete-btn"  aria-label="Cancel delete">Cancel</button>
+            <button class="btn btn-delete" id="confirm-delete-btn" aria-label="Confirm delete">Yes, Delete</button>
+          </div>
+        </div>
+      </div>
+
+    </article>
+  </main>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
